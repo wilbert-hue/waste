@@ -1,28 +1,44 @@
 {
   "Global": {
-    "By Type": {
-      "Sub-Normothermic Perfusion (20–34°C)": {},
-      "Warm or Normothermic Perfusion (35–37°C)": {}
+    "By Source Oil Type": {
+      "Used Engine Oil": {},
+      "Used Industrial Lubricating Oil": {},
+      "Used Hydraulic Oil": {},
+      "Used Gear / Transmission Oil": {},
+      "Used Turbine / Compressor Oil": {},
+      "Used Marine Lubricants": {},
+      "Used Metalworking / Process-Related Lubricants": {}
     },
-    "By Organ Type": {
-      "Liver": {},
-      "Heart": {},
-      "Lung": {},
-      "Kidney": {},
-      "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": {}
+    "By Waste Generator / Source Sector": {
+      "Passenger Vehicle Workshops": {},
+      "Commercial Vehicle / Fleet Operators": {},
+      "Mining & Construction Equipment Operators": {},
+      "Industrial Manufacturing Plants": {},
+      "Power Generation Facilities": {},
+      "Marine / Shipping Operators": {},
+      "Rail / Heavy Mobility Operators": {},
+      "Agriculture Equipment Operators": {}
     },
-    "Application / Use Case": {
-      "Organ Preservation": {},
-      "Viability Assessment": {},
-      "Physiologic Transport": {},
-      "Reconditioning Marginal Organs": {},
-      "Others (Research Use / Protocol development)": {}
+    "By Collection Channel": {
+      "OEM / Lubricant Brand Collection Programs": {},
+      "Authorized Collection Agents": {},
+      "Independent Aggregators": {},
+      "Industrial Direct Contracts": {},
+      "Retail Workshop / Garage Collection": {}
     },
-    "By End User": {
-      "Hospitals & Clinics": {},
-      "Specialty Clinic/Centers": {},
-      "Transplant Centers": {},
-      "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": {}
+    "By Recovery / Treatment Route": {
+      "Re-Refining into Base Oil": {},
+      "Reprocessing / Industrial Fuel Recovery": {},
+      "Co-Processing / Energy Recovery": {},
+      "Disposal / Low-Value Treatment": {}
+    },
+    "By End-Use of Recovered Output": {
+      "Automotive Lubricants": {},
+      "Industrial Lubricants": {},
+      "Process Oils / Specialty Oils": {},
+      "Marine Lubricants": {},
+      "Fuel Applications": {},
+      "Other Industrial Reuse": {}
     },
     "By Region": {
       "North America": {

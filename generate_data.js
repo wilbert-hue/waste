@@ -13,42 +13,57 @@ const regions = {
   "Middle East & Africa": ["GCC", "South Africa", "Rest of Middle East & Africa"]
 };
 
-// New segment definitions with market share splits (proportions within each segment type)
+// Used lubricating oil / waste oil collection & recovery market segments
 const segmentTypes = {
-  "By Type": {
-    "Sub-Normothermic Perfusion (20–34°C)": 0.55,
-    "Warm or Normothermic Perfusion (35–37°C)": 0.45
+  "By Source Oil Type": {
+    "Used Engine Oil": 0.30,
+    "Used Industrial Lubricating Oil": 0.18,
+    "Used Hydraulic Oil": 0.15,
+    "Used Gear / Transmission Oil": 0.12,
+    "Used Turbine / Compressor Oil": 0.10,
+    "Used Marine Lubricants": 0.08,
+    "Used Metalworking / Process-Related Lubricants": 0.07
   },
-  "By Organ Type": {
-    "Liver": 0.35,
-    "Heart": 0.22,
-    "Lung": 0.18,
-    "Kidney": 0.15,
-    "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": 0.10
+  "By Waste Generator / Source Sector": {
+    "Passenger Vehicle Workshops": 0.22,
+    "Commercial Vehicle / Fleet Operators": 0.18,
+    "Mining & Construction Equipment Operators": 0.14,
+    "Industrial Manufacturing Plants": 0.16,
+    "Power Generation Facilities": 0.08,
+    "Marine / Shipping Operators": 0.07,
+    "Rail / Heavy Mobility Operators": 0.07,
+    "Agriculture Equipment Operators": 0.08
   },
-  "Application / Use Case": {
-    "Organ Preservation": 0.30,
-    "Viability Assessment": 0.25,
-    "Physiologic Transport": 0.20,
-    "Reconditioning Marginal Organs": 0.15,
-    "Others (Research Use / Protocol development)": 0.10
+  "By Collection Channel": {
+    "OEM / Lubricant Brand Collection Programs": 0.15,
+    "Authorized Collection Agents": 0.25,
+    "Independent Aggregators": 0.30,
+    "Industrial Direct Contracts": 0.20,
+    "Retail Workshop / Garage Collection": 0.10
   },
-  "By End User": {
-    "Hospitals & Clinics": 0.40,
-    "Specialty Clinic/Centers": 0.25,
-    "Transplant Centers": 0.25,
-    "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": 0.10
+  "By Recovery / Treatment Route": {
+    "Re-Refining into Base Oil": 0.35,
+    "Reprocessing / Industrial Fuel Recovery": 0.30,
+    "Co-Processing / Energy Recovery": 0.20,
+    "Disposal / Low-Value Treatment": 0.15
+  },
+  "By End-Use of Recovered Output": {
+    "Automotive Lubricants": 0.25,
+    "Industrial Lubricants": 0.22,
+    "Process Oils / Specialty Oils": 0.15,
+    "Marine Lubricants": 0.10,
+    "Fuel Applications": 0.18,
+    "Other Industrial Reuse": 0.10
   }
 };
 
 // Regional base values (USD Million) for 2021 - total market per region
-// Global Normothermic Machine Perfusion market ~$300M in 2021, growing ~12% CAGR
 const regionBaseValues = {
-  "North America": 120,
-  "Europe": 90,
-  "Asia Pacific": 50,
-  "Latin America": 20,
-  "Middle East & Africa": 15
+  "North America": 150,
+  "Europe": 115,
+  "Asia Pacific": 70,
+  "Latin America": 28,
+  "Middle East & Africa": 22
 };
 
 // Country share within region (must sum to ~1.0)
@@ -60,45 +75,61 @@ const countryShares = {
   "Middle East & Africa": { "GCC": 0.45, "South Africa": 0.25, "Rest of Middle East & Africa": 0.30 }
 };
 
-// Growth rates (CAGR) per region - slightly different for variety
+// Growth rates (CAGR) per region
 const regionGrowthRates = {
-  "North America": 0.115,
-  "Europe": 0.108,
-  "Asia Pacific": 0.145,
-  "Latin America": 0.125,
-  "Middle East & Africa": 0.118
+  "North America": 0.085,
+  "Europe": 0.078,
+  "Asia Pacific": 0.105,
+  "Latin America": 0.092,
+  "Middle East & Africa": 0.088
 };
 
 // Segment-specific growth multipliers (relative to regional base CAGR)
 const segmentGrowthMultipliers = {
-  "By Type": {
-    "Sub-Normothermic Perfusion (20–34°C)": 0.95,
-    "Warm or Normothermic Perfusion (35–37°C)": 1.07
+  "By Source Oil Type": {
+    "Used Engine Oil": 0.95,
+    "Used Industrial Lubricating Oil": 1.02,
+    "Used Hydraulic Oil": 1.05,
+    "Used Gear / Transmission Oil": 1.08,
+    "Used Turbine / Compressor Oil": 1.10,
+    "Used Marine Lubricants": 1.06,
+    "Used Metalworking / Process-Related Lubricants": 1.12
   },
-  "By Organ Type": {
-    "Liver": 1.08,
-    "Heart": 1.05,
-    "Lung": 1.12,
-    "Kidney": 0.95,
-    "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": 1.20
+  "By Waste Generator / Source Sector": {
+    "Passenger Vehicle Workshops": 0.98,
+    "Commercial Vehicle / Fleet Operators": 1.05,
+    "Mining & Construction Equipment Operators": 1.08,
+    "Industrial Manufacturing Plants": 1.02,
+    "Power Generation Facilities": 1.10,
+    "Marine / Shipping Operators": 1.06,
+    "Rail / Heavy Mobility Operators": 1.04,
+    "Agriculture Equipment Operators": 1.07
   },
-  "Application / Use Case": {
-    "Organ Preservation": 0.92,
-    "Viability Assessment": 1.15,
-    "Physiologic Transport": 1.05,
-    "Reconditioning Marginal Organs": 1.18,
-    "Others (Research Use / Protocol development)": 1.10
+  "By Collection Channel": {
+    "OEM / Lubricant Brand Collection Programs": 1.12,
+    "Authorized Collection Agents": 1.05,
+    "Independent Aggregators": 0.95,
+    "Industrial Direct Contracts": 1.08,
+    "Retail Workshop / Garage Collection": 0.92
   },
-  "By End User": {
-    "Hospitals & Clinics": 0.98,
-    "Specialty Clinic/Centers": 1.10,
-    "Transplant Centers": 1.08,
-    "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": 1.05
+  "By Recovery / Treatment Route": {
+    "Re-Refining into Base Oil": 1.10,
+    "Reprocessing / Industrial Fuel Recovery": 1.05,
+    "Co-Processing / Energy Recovery": 1.08,
+    "Disposal / Low-Value Treatment": 0.88
+  },
+  "By End-Use of Recovered Output": {
+    "Automotive Lubricants": 1.02,
+    "Industrial Lubricants": 1.06,
+    "Process Oils / Specialty Oils": 1.08,
+    "Marine Lubricants": 1.05,
+    "Fuel Applications": 1.10,
+    "Other Industrial Reuse": 1.12
   }
 };
 
-// Volume multiplier: units per USD Million (rough: ~500 units per $1M for perfusion devices)
-const volumePerMillionUSD = 480;
+// Volume multiplier: thousand tonnes per USD Million
+const volumePerMillionUSD = 850;
 
 // Seeded pseudo-random for reproducibility
 let seed = 42;
@@ -154,7 +185,6 @@ function generateData(isVolume) {
     data[regionName]["By Country"] = {};
     for (const country of countries) {
       const cShare = countryShares[regionName][country];
-      // Use a slight variation of region growth per country
       const countryGrowthVariation = 1 + (seededRandom() - 0.5) * 0.06;
       const countryBase = regionBase * cShare;
       const countryGrowth = regionGrowth * countryGrowthVariation;
@@ -174,7 +204,6 @@ function generateData(isVolume) {
         for (const [segName, share] of Object.entries(segments)) {
           const segGrowth = countryGrowth * segmentGrowthMultipliers[segType][segName];
           const segBase = countryBase * share;
-          // Add slight country-specific variation to segment share
           const shareVariation = 1 + (seededRandom() - 0.5) * 0.1;
           data[country][segType][segName] = generateTimeSeries(segBase * shareVariation, segGrowth, roundFn);
         }
@@ -185,19 +214,42 @@ function generateData(isVolume) {
   return data;
 }
 
+function buildSegmentationAnalysis() {
+  const analysis = { Global: {} };
+
+  for (const [segType, segments] of Object.entries(segmentTypes)) {
+    analysis.Global[segType] = {};
+    for (const segName of Object.keys(segments)) {
+      analysis.Global[segType][segName] = {};
+    }
+  }
+
+  analysis.Global["By Region"] = {};
+  for (const [regionName, countries] of Object.entries(regions)) {
+    analysis.Global["By Region"][regionName] = {};
+    for (const country of countries) {
+      analysis.Global["By Region"][regionName][country] = {};
+    }
+  }
+
+  return analysis;
+}
+
 // Generate both datasets
 seed = 42;
 const valueData = generateData(false);
 seed = 7777;
 const volumeData = generateData(true);
+const segmentationAnalysis = buildSegmentationAnalysis();
 
 // Write files
 const outDir = path.join(__dirname, 'public', 'data');
 fs.writeFileSync(path.join(outDir, 'value.json'), JSON.stringify(valueData, null, 2));
 fs.writeFileSync(path.join(outDir, 'volume.json'), JSON.stringify(volumeData, null, 2));
+fs.writeFileSync(path.join(outDir, 'segmentation_analysis.json'), JSON.stringify(segmentationAnalysis, null, 2));
 
-console.log('Generated value.json and volume.json successfully');
+console.log('Generated value.json, volume.json, and segmentation_analysis.json successfully');
 console.log('Value geographies:', Object.keys(valueData).length);
 console.log('Volume geographies:', Object.keys(volumeData).length);
-console.log('Segment types:', Object.keys(valueData['North America']));
-console.log('Sample - North America, By Type:', JSON.stringify(valueData['North America']['By Type'], null, 2));
+console.log('Segment types:', Object.keys(valueData['North America']).filter(k => k !== 'By Country'));
+console.log('Sample - North America, By Source Oil Type:', JSON.stringify(valueData['North America']['By Source Oil Type'], null, 2));
